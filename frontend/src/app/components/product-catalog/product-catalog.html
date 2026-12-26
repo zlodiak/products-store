@@ -1,0 +1,58 @@
+<section class="catalog">
+  <header class="catalog-header">
+    <h1>Каталог товаров</h1>
+  </header>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label for="category">Категория</label>
+      <select
+        id="category"
+        [value]="categoryFilter() || 'all'"
+        (change)="categoryFilter.set($any($event.target).value === 'all' ? null : $any($event.target).value)"
+      >
+        <option value="all">Все</option>
+        <option value="laptops">Ноутбуки</option>
+        <option value="monitors">Мониторы</option>
+        <option value="keyboards">Клавиатуры</option>
+        <option value="headsets">Наушники</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="maxPrice">Макс. цена (₽)</label>
+      <input
+        id="maxPrice"
+        type="number"
+        placeholder="Любая"
+        [value]="maxPriceFilter() ?? ''"
+        (input)="maxPriceFilter.set($any($event.target).value ? +$any($event.target).value : null)"
+      />
+    </div>
+  </div>
+
+  @if (filteredProducts().length === 0) {
+    <p class="empty-message">Товары не найдены. Попробуйте изменить фильтры.</p>
+  } @else {
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <div class="product-card">
+          <div class="product-icon">
+            @if (product.category === 'laptops') { 💻 }
+            @if (product.category === 'monitors') { 🖥️ }
+            @if (product.category === 'keyboards') { ⌨️ }
+            @if (product.category === 'headsets') { 🎧 }
+          </div>
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-category">
+            @if (product.category === 'laptops') { Ноутбук }
+            @if (product.category === 'monitors') { Монитор }
+            @if (product.category === 'keyboards') { Клавиатура }
+            @if (product.category === 'headsets') { Наушники }
+          </p>
+          <p class="product-price">{{ product.price | number }} ₽</p>
+        </div>
+      }
+    </div>
+  }
+</section>
