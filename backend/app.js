@@ -1,5 +1,7 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -44,6 +46,15 @@ app.get('/api/product/:id', authMiddleware, (req, res) => {
   res.json({
     status: 'ok',
     data: { id: req.params.id, name: `Product ${req.params.id}`, price: 0 },
+  });
+});
+
+app.get('/api/mission', (req, res) => {
+  const mockPath = path.join(__dirname, 'mocks', 'mission.json');
+  const data = JSON.parse(fs.readFileSync(mockPath, 'utf-8'));
+  res.json({
+    status: 'ok',
+    data: data.mission,
   });
 });
 
