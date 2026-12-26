@@ -1,0 +1,21 @@
+{
+  "name": "products-store-backend",
+  "version": "1.0.0",
+  "description": "Express backend for products store",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": [
+    "express",
+    "products",
+    "api"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2"
+  }
+}
