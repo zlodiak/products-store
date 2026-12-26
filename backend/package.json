@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
+    "start:prod": "node --env-file=.env.production app.js",
     "seed:mission": "node --env-file=.env seeds/seed-mission.js"
   },
   "keywords": [

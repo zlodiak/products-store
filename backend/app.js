@@ -1,10 +1,42 @@
+const fs = require('node:fs');
+const path = require('node:path');
 const express = require('express');
 const cookieParser = require('cookie-parser');
-const fs = require('fs');
-const path = require('path');
+const { Pool } = require('pg');
+
+// Загрузка переменных окружения из .env (dev) или .env.production (prod).
+// Файл выбирается по NODE_ENV с фолбэком на второй вариант; если переменные
+// уже заданы извне (--env-file или окружение хостинга), загрузка не выполняется.
+if (!process.env.DB_PASSWORD) {
+  const envFiles =
+    process.env.NODE_ENV === 'production'
+      ? ['.env.production', '.env']
+      : ['.env', '.env.production'];
+
+  const envFile = envFiles
+    .map((name) => path.join(__dirname, name))
+    .find((fullPath) => fs.existsSync(fullPath));
+
+  if (envFile) {
+    try {
+      process.loadEnvFile(envFile);
+      console.log(`Загружен файл окружения: ${path.basename(envFile)}`);
+    } catch (error) {
+      console.warn(`Не удалось загрузить ${envFile}:`, error.message);
+    }
+  }
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+const pool = new Pool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -49,13 +81,19 @@ app.get('/api/product/:id', authMiddleware, (req, res) => {
   });
 });
 
-app.get('/api/mission', (req, res) => {
-  const mockPath = path.join(__dirname, 'mocks', 'mission.json');
-  const data = JSON.parse(fs.readFileSync(mockPath, 'utf-8'));
-  res.json({
-    status: 'ok',
-    data: data.mission,
-  });
+app.get('/api/mission', async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      'SELECT id, title, description FROM mission_cards ORDER BY sort_order ASC'
+    );
+    res.json({
+      status: 'ok',
+      data: { cards: rows },
+    });
+  } catch (error) {
+    console.error('Ошибка при получении mission_cards:', error);
+    res.status(500).json({ status: 'error', message: 'Internal Server Error' });
+  }
 });
 
 app.post('/api/product/:id', authMiddleware, (req, res) => {
