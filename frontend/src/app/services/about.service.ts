@@ -8,7 +8,7 @@ import { MissionData } from '../models/mission.model';
 })
 export class AboutService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/mission';
+  private apiUrl = '/api/mission';
 
   getMission(): Observable<MissionData> {
     return this.http.get<MissionData>(this.apiUrl);
