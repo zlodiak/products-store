@@ -1,0 +1,62 @@
+# Режим разработки с hot-reload: исходники монтируются в контейнеры.
+# Запуск:  docker compose -f docker-compose.dev.yml up
+services:
+  # --- База данных PostgreSQL ---
+  db:
+    image: postgres:16-alpine
+    container_name: products-store-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5433:5432"          # DBeaver: localhost:5433
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --- Backend (node --watch) ---
+  backend:
+    image: node:22-alpine
+    container_name: products-store-backend-dev
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # --- Frontend (ng serve с проксированием на backend) ---
+  frontend:
+    image: node:22-alpine
+    container_name: products-store-frontend-dev
+    working_dir: /app
+    command: sh -c "npm install && npm start -- --host 0.0.0.0 --poll 2000 --proxy-config proxy.conf.docker.json"
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  pgdata-dev:

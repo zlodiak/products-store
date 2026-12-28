@@ -1,0 +1,61 @@
+services:
+  # --- База данных PostgreSQL ---
+  db:
+    image: postgres:16-alpine
+    container_name: products-store-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    # Наружу порт 5433, внутри контейнера стандартный 5432.
+    # Подключение из DBeaver: localhost:5433
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # SQL-скрипты инициализации выполняются при первом старте (пустой том)
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --- Backend (Express API) ---
+  backend:
+    build: ./backend
+    container_name: products-store-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+    # Порт наружу не публикуем: frontend (nginx) обращается к backend
+    # внутри docker-сети по имени сервиса. Публикация 3000 конфликтует
+    # с локально запущенным backend.
+    expose:
+      - "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # --- Frontend (Angular + nginx) ---
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: products-store-frontend
+    restart: unless-stopped
+    ports:
+      # Наружу порт 80 — фронтенд доступен по http://localhost
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,22 @@
+# Общие исключения для сборки Docker-образов
+node_modules
+**/node_modules
+dist
+**/dist
+.angular
+**/.angular
+.git
+.gitignore
+.vscode
+.idea
+*.log
+npm-debug.log
+yarn-error.log
+coverage
+.env
+.env.*
+!.env.example
+Dockerfile
+**/Dockerfile
+docker-compose*.yml
+README.md
