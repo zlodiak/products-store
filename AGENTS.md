@@ -93,7 +93,9 @@ docker compose -f docker-compose.dev.yml exec db psql -U postgres -d products_st
 Не читать, не индексировать и не изменять без явного запроса:
 - `node_modules/`, `dist/`, `.angular/`, `.git/`
 - `.env`, `.env.*` (кроме `.env.example`)
-- `.agent/`, тома БД (`pgdata`, `pgdata-dev`)
+- тома БД (`pgdata`, `pgdata-dev`)
 - `*.log`, `.history/`, `__screenshots__/`
 
-Файла ИИ-исключений (`.aiignore` / `.cursorignore`) в проекте НЕТ — предлагается создать `.aiignore` с этим списком (см. [`aiignore`](.aiignore)).
+Файл .agent/task-handoff.md разрешено читать и перезаписывать для передачи контракта между этапами Backend и Frontend (сама папка .agent/ остаётся в .gitignore)
+
+Дополнительные исключения для плагина VS Code настроены в корневом файле `.codeassistantignore`.

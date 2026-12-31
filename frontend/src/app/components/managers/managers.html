@@ -1,0 +1,28 @@
+<div class="managers">
+  <header class="page-header">
+    <h1>Менеджеры</h1>
+  </header>
+
+  @if (loading()) {
+    <p class="state-message">Загрузка менеджеров…</p>
+  } @else if (error()) {
+    <div class="state-message error">
+      <p>Не удалось загрузить список менеджеров.</p>
+      <button type="button" class="retry-button" (click)="loadManagers()">Повторить</button>
+    </div>
+  } @else if (managers().length === 0) {
+    <p class="state-message">Менеджеры не найдены.</p>
+  } @else {
+    <div class="managers-grid">
+      @for (manager of managers(); track manager.id) {
+        <article class="manager-card">
+          <div class="manager-photo">
+            <img [src]="manager.image_url" [alt]="manager.name" loading="lazy" />
+          </div>
+          <h2 class="manager-name">{{ manager.name }}</h2>
+          <a class="manager-email" [href]="'mailto:' + manager.email">{{ manager.email }}</a>
+        </article>
+      }
+    </div>
+  }
+</div>

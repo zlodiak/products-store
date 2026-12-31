@@ -9,7 +9,9 @@
       <select
         id="category"
         [value]="categoryFilter() || 'all'"
-        (change)="categoryFilter.set($any($event.target).value === 'all' ? null : $any($event.target).value)"
+        (change)="
+          categoryFilter.set($any($event.target).value === 'all' ? null : $any($event.target).value)
+        "
       >
         <option value="all">Все</option>
         <option value="laptops">Ноутбуки</option>
@@ -38,17 +40,33 @@
       @for (product of filteredProducts(); track product.id) {
         <div class="product-card">
           <div class="product-icon">
-            @if (product.category === 'laptops') { 💻 }
-            @if (product.category === 'monitors') { 🖥️ }
-            @if (product.category === 'keyboards') { ⌨️ }
-            @if (product.category === 'headsets') { 🎧 }
+            @if (product.category === 'laptops') {
+              💻
+            }
+            @if (product.category === 'monitors') {
+              🖥️
+            }
+            @if (product.category === 'keyboards') {
+              ⌨️
+            }
+            @if (product.category === 'headsets') {
+              🎧
+            }
           </div>
           <h3 class="product-name">{{ product.name }}</h3>
           <p class="product-category">
-            @if (product.category === 'laptops') { Ноутбук }
-            @if (product.category === 'monitors') { Монитор }
-            @if (product.category === 'keyboards') { Клавиатура }
-            @if (product.category === 'headsets') { Наушники }
+            @if (product.category === 'laptops') {
+              Ноутбук
+            }
+            @if (product.category === 'monitors') {
+              Монитор
+            }
+            @if (product.category === 'keyboards') {
+              Клавиатура
+            }
+            @if (product.category === 'headsets') {
+              Наушники
+            }
           </p>
           <p class="product-price">{{ product.price | number }} ₽</p>
         </div>

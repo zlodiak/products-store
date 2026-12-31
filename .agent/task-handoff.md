@@ -1,8 +1,8 @@
-# Task Handoff — фича «Менеджеры» (backend)
+# Task Handoff — фича «Менеджеры» (backend + frontend)
 
-**Статус:** Готово к Frontend
+**Статус:** Выполнено (Backend + Frontend)
 **Дата:** 2026-12-31
-**Область:** Backend (Express + PostgreSQL)
+**Область:** Backend (Express + PostgreSQL) + Frontend (Angular 22)
 
 ## 1. API-контракт
 
@@ -48,7 +48,7 @@
 
 Сидируется 5 записей идемпотентно (`ON CONFLICT (email) DO UPDATE`).
 
-## 3. Изменённые / созданные файлы
+## 3. Изменённые / созданные файлы (Backend)
 
 Созданы:
 - `db/init/02-managers.sql` — DDL таблицы `managers`
@@ -76,7 +76,7 @@ docker compose -f docker-compose.dev.yml exec backend npm run seed:managers
 docker compose -f docker-compose.dev.yml exec backend npm test
 ```
 
-## 5. Результаты проверок
+## 5. Результаты проверок (Backend)
 
 - `npm test`: 3/3 passed (контракт `/api/managers`, статика изображения, 404)
 - `curl /api/managers`: `200`, 5 менеджеров
@@ -84,7 +84,40 @@ docker compose -f docker-compose.dev.yml exec backend npm test
 - `curl /api/nope`: `404`
 - Повторный сид: по-прежнему 5 строк (идемпотентность подтверждена)
 
-## 6. Примечания для фронтенда
+## 6. Frontend (Angular 22)
+
+### Созданные файлы
+- `frontend/src/app/models/manager.model.ts` — интерфейсы `Manager`, `ManagersResponse` строго по JSON-контракту
+- `frontend/src/app/services/managers.service.ts` — `ManagersService` (`inject(HttpClient)`), `getManagers()` → `GET /api/managers`
+- `frontend/src/app/components/managers/managers.ts` — standalone-компонент `app-managers` (`inject()`, `signal()`, `@if`/`@for`)
+- `frontend/src/app/components/managers/managers.html` — сетка карточек, состояния loading / error (+ повтор) / empty / data
+- `frontend/src/app/components/managers/managers.scss` — адаптивная сетка, hover-увеличение фото на 20% (`transform: scale(1.2)` + `transition: transform 0.3s ease`)
+- `frontend/src/app/services/managers.service.spec.ts` — 3 теста (URL/метод, маппинг конверта, ошибка)
+- `frontend/src/app/components/managers/managers.spec.ts` — 6 тестов (создание, загрузка, рендер, mailto/src, empty, error+retry)
+
+### Изменённые файлы
+- `frontend/src/app/app.routes.ts` — маршрут `{ path: 'managers', component: Managers }`
+- `frontend/src/app/app.html` — пункт меню навигации «Менеджеры» (`routerLink="/managers"`)
+
+### Реализованное поведение
+- Вывод карточек менеджеров без пагинации, фильтрации и сортировки.
+- Email — кликабельная ссылка `href="mailto:..."`.
+- Фото менеджера при hover плавно увеличивается на 20%.
+
+## 7. Результаты проверок (Frontend)
+
+- Prettier (`npx prettier --write "src/**/*.{ts,html,scss}"`): без замечаний
+- ESLint (`npm run lint`): `All files pass linting`
+- Vitest (`npm run test:ci`): 3 файла, 10/10 passed
+- E2E (MCP Playwright, `http://localhost:4200/managers`):
+  - навигация через пункт меню «Менеджеры» → URL `/managers`
+  - консоль: 0 ошибок, 0 предупреждений
+  - сеть: `GET /api/managers` → `200`
+  - 5 изображений загружены (`naturalWidth = 128 > 0`)
+  - 5 корректных ссылок `href="mailto:<email>"`
+  - hover: `transform: matrix(1.2, 0, 0, 1.2, 0, 0)` (scale 1.2 = +20%), `transition: transform 0.3s`
+
+## 8. Примечания
 
 - Изображения раздаются по префиксу `/api/static/...`, который проходит через прокси `/api` и в dev (`proxy.conf.docker.json`), и в prod (nginx `location /api/`). Отдельных правил для статики добавлять не нужно.
 - В prod-сборке образ backend уже копирует каталог `public/` (COPY . . в Dockerfile) — статика доступна.

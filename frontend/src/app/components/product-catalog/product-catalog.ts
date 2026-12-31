@@ -117,14 +117,15 @@ export class ProductCatalog {
       const matchCat = !this.categoryFilter() || p.category === this.categoryFilter();
       const matchPrice = !this.maxPriceFilter() || p.price <= this.maxPriceFilter()!;
       return matchCat && matchPrice;
-    })
+    }),
   );
 
   constructor() {
     // Регистрация WebMCP-инструмента в контексте инъекций компонента
     declareExperimentalWebMcpTool({
       name: 'search_products',
-      description: 'Фильтрует каталог товаров по категории и максимальной цене, обновляет UI и возвращает список.',
+      description:
+        'Фильтрует каталог товаров по категории и максимальной цене, обновляет UI и возвращает список.',
       inputSchema: {
         type: 'object',
         properties: {

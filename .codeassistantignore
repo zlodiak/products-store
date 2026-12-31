@@ -10,7 +10,6 @@ dist/
 !.env.example
 
 # Служебные каталоги агентов и тома БД
-.agent/
 pgdata/
 pgdata-dev/
 
