@@ -1,0 +1,26 @@
+# Исключения для ИИ-индексации (по аналогии с .codeassistantignore)
+node_modules/
+dist/
+.angular/
+.git/
+
+# Секреты и окружение
+.env
+.env.*
+!.env.example
+
+# Служебные каталоги агентов и тома БД
+.agent/
+pgdata/
+pgdata-dev/
+
+# Логи, кэш, артефакты
+*.log
+.history/
+__screenshots__/
+coverage/
+.sass-cache/
+
+# ОС
+.DS_Store
+Thumbs.db

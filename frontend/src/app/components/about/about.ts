@@ -1,18 +1,18 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, signal, inject } from '@angular/core';
+
 import { AboutService } from '../../services/about.service';
 import { InfoCard, MissionData } from '../../models/mission.model';
 
 @Component({
-  imports: [CommonModule],
+  imports: [],
   selector: 'app-about',
   styleUrl: './about.scss',
   templateUrl: './about.html',
 })
 export class About implements OnInit {
-  cards = signal<InfoCard[]>([]);
+  private aboutService = inject(AboutService);
 
-  constructor(private aboutService: AboutService) {}
+  cards = signal<InfoCard[]>([]);
 
   ngOnInit(): void {
     this.aboutService.getMission().subscribe({
