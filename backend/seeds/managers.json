@@ -1,0 +1,29 @@
+{
+  "managers": [
+    {
+      "name": "Анна Смирнова",
+      "email": "anna.smirnova@products-store.ru",
+      "image_url": "/api/static/managers/anna-smirnova.jpg"
+    },
+    {
+      "name": "Дмитрий Волков",
+      "email": "dmitry.volkov@products-store.ru",
+      "image_url": "/api/static/managers/dmitry-volkov.jpg"
+    },
+    {
+      "name": "Елена Кузнецова",
+      "email": "elena.kuznetsova@products-store.ru",
+      "image_url": "/api/static/managers/elena-kuznetsova.jpg"
+    },
+    {
+      "name": "Игорь Соколов",
+      "email": "igor.sokolov@products-store.ru",
+      "image_url": "/api/static/managers/igor-sokolov.jpg"
+    },
+    {
+      "name": "Мария Попова",
+      "email": "maria.popova@products-store.ru",
+      "image_url": "/api/static/managers/maria-popova.jpg"
+    }
+  ]
+}

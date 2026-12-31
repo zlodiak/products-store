@@ -60,6 +60,11 @@ const authMiddleware = (req, res, next) => {
   next();
 };
 
+// Раздача статических файлов (изображения менеджеров и т.п.).
+// Префикс /api/static выбран намеренно: он проходит через прокси /api как в dev,
+// так и в prod, не требуя дополнительных правил в nginx и прокси frontend.
+app.use('/api/static', express.static(path.join(__dirname, 'public')));
+
 app.get('/', (req, res) => {
   res.type('text/plain').send('Products Store API is running');
 });
@@ -96,6 +101,21 @@ app.get('/api/mission', async (req, res) => {
   }
 });
 
+app.get('/api/managers', async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      'SELECT id, name, email, image_url FROM managers ORDER BY id ASC'
+    );
+    res.json({
+      status: 'ok',
+      data: { managers: rows },
+    });
+  } catch (error) {
+    console.error('Ошибка при получении managers:', error);
+    res.status(500).json({ status: 'error', message: 'Internal Server Error' });
+  }
+});
+
 app.post('/api/product/:id', authMiddleware, (req, res) => {
   res.json({
     status: 'ok',
@@ -109,8 +129,14 @@ app.use((req, res) => {
   res.status(404).json({ status: 'error', message: 'Not Found' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Запускаем сервер только при прямом запуске файла, чтобы supertest
+// мог импортировать app без открытия сетевого порта (см. backend/tests).
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+  });
+}
 
 module.exports = app;
+// Пул экспортируется для корректного завершения в интеграционных тестах (supertest).
+module.exports.pool = pool;

@@ -9,6 +9,7 @@
     "dev": "node --watch app.js",
     "start:prod": "node --env-file=.env.production app.js",
     "seed:mission": "node --env-file=.env seeds/seed-mission.js",
+    "seed:managers": "node --env-file=.env seeds/seed-managers.js",
     "test": "node --test"
   },
   "keywords": [
