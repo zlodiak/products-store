@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -9,4 +9,15 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('products');
+  protected readonly guestbookOpen = signal(false);
+
+  protected toggleGuestbook(event: Event): void {
+    event.stopPropagation();
+    this.guestbookOpen.update((open) => !open);
+  }
+
+  @HostListener('document:click')
+  protected closeGuestbook(): void {
+    this.guestbookOpen.set(false);
+  }
 }

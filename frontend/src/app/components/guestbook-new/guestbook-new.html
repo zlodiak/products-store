@@ -1,0 +1,68 @@
+<div class="guestbook-new">
+  <header class="page-header">
+    <h1>Оставить отзыв</h1>
+    <p class="subtitle">Расскажите о вашем опыте покупки</p>
+  </header>
+
+  @if (success()) {
+    <div class="success-message" role="status">
+      <p>Спасибо! Ваш отзыв успешно отправлен. Сейчас мы переведём вас к списку отзывов…</p>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="server-error" role="alert">
+      <p>{{ errorMessage() }}</p>
+    </div>
+  }
+
+  <form class="review-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-field">
+      <label for="author_name">Имя</label>
+      <input id="author_name" type="text" formControlName="author_name" placeholder="Ваше имя" />
+      @if (authorName.touched && authorName.hasError('required')) {
+        <span class="field-error">Укажите имя.</span>
+      } @else if (
+        authorName.touched && (authorName.hasError('minlength') || authorName.hasError('maxlength'))
+      ) {
+        <span class="field-error">Имя должно содержать от 2 до 255 символов.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+      @if (email.touched && email.hasError('required')) {
+        <span class="field-error">Укажите email.</span>
+      } @else if (email.touched && email.hasError('email')) {
+        <span class="field-error">Введите корректный email.</span>
+      } @else if (email.touched && email.hasError('maxlength')) {
+        <span class="field-error">Email не должен превышать 255 символов.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="message">Текст отзыва</label>
+      <textarea
+        id="message"
+        rows="5"
+        formControlName="message"
+        placeholder="Поделитесь впечатлениями о покупке"
+      ></textarea>
+      @if (message.touched && message.hasError('required')) {
+        <span class="field-error">Напишите текст отзыва.</span>
+      } @else if (message.touched && message.hasError('minlength')) {
+        <span class="field-error">Отзыв должен содержать минимум 5 символов.</span>
+      } @else if (message.touched && message.hasError('maxlength')) {
+        <span class="field-error">Отзыв не должен превышать 2000 символов.</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="submit-button" [disabled]="submitting()">
+        {{ submitting() ? 'Отправка…' : 'Отправить отзыв' }}
+      </button>
+      <a routerLink="/guestbook" class="cancel-link">Отмена</a>
+    </div>
+  </form>
+</div>

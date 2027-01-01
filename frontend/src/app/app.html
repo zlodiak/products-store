@@ -17,6 +17,37 @@
     <li>
       <a routerLink="/managers" routerLinkActive="active">Менеджеры</a>
     </li>
+    <li class="nav-dropdown">
+      <button
+        type="button"
+        class="dropdown-toggle"
+        [class.active]="guestbookOpen()"
+        [attr.aria-expanded]="guestbookOpen()"
+        aria-haspopup="true"
+        (click)="toggleGuestbook($event)"
+      >
+        Гостевая книга
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+      @if (guestbookOpen()) {
+        <ul class="dropdown-menu">
+          <li>
+            <a routerLink="/guestbook/new" routerLinkActive="active" (click)="closeGuestbook()"
+              >Оставить отзыв</a
+            >
+          </li>
+          <li>
+            <a
+              routerLink="/guestbook"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="closeGuestbook()"
+              >Отзывы</a
+            >
+          </li>
+        </ul>
+      }
+    </li>
   </ul>
 </nav>
 

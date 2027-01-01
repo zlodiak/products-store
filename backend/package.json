@@ -10,6 +10,7 @@
     "start:prod": "node --env-file=.env.production app.js",
     "seed:mission": "node --env-file=.env seeds/seed-mission.js",
     "seed:managers": "node --env-file=.env seeds/seed-managers.js",
+    "seed:reviews": "node --env-file=.env seeds/seed-reviews.js",
     "test": "node --test"
   },
   "keywords": [

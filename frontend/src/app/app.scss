@@ -27,6 +27,7 @@
 
   .navbar-nav {
     display: flex;
+    align-items: center;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -53,6 +54,82 @@
         &.active {
           color: #0d6efd;
           background: #e7f1ff;
+        }
+      }
+    }
+
+    .nav-dropdown {
+      position: relative;
+
+      .dropdown-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.5rem 1rem;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #495057;
+        background: transparent;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          background 0.2s;
+
+        &:hover {
+          color: #0d6efd;
+          background: #f0f4ff;
+        }
+
+        &.active {
+          color: #0d6efd;
+          background: #e7f1ff;
+        }
+
+        .caret {
+          font-size: 0.7rem;
+          line-height: 1;
+        }
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.35rem);
+        right: 0;
+        min-width: 190px;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        z-index: 200;
+
+        li a {
+          display: block;
+          width: 100%;
+          padding: 0.5rem 0.75rem;
+          color: #495057;
+          text-decoration: none;
+          font-size: 0.9rem;
+          font-weight: 500;
+          border-radius: 6px;
+          transition:
+            color 0.2s,
+            background 0.2s;
+
+          &:hover {
+            color: #0d6efd;
+            background: #f0f4ff;
+          }
+
+          &.active {
+            color: #0d6efd;
+            background: #e7f1ff;
+          }
         }
       }
     }

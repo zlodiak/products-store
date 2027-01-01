@@ -1,0 +1,100 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "author_name": "Иван Петров",
+      "email": "ivan.petrov@example.com",
+      "message": "Отличный магазин! Заказ пришёл вовремя, качество на высоте.",
+      "is_deleted": false,
+      "created_at": "2026-12-01T09:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "author_name": "Ольга Смирнова",
+      "email": "olga.smirnova@example.com",
+      "message": "Быстрая доставка и вежливые курьеры. Рекомендую всем друзьям.",
+      "is_deleted": false,
+      "created_at": "2026-12-02T11:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "author_name": "Спам-бот",
+      "email": "spam@example.com",
+      "message": "Купите наши чудо-таблетки со скидкой 90%!",
+      "is_deleted": true,
+      "created_at": "2026-12-03T08:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "author_name": "Дмитрий Волков",
+      "email": "dmitry.volkov@example.com",
+      "message": "Ассортимент порадовал, нашёл всё что нужно. Спасибо!",
+      "is_deleted": false,
+      "created_at": "2026-12-04T14:45:00.000Z"
+    },
+    {
+      "id": 5,
+      "author_name": "Елена Кузнецова",
+      "email": "elena.kuznetsova@example.com",
+      "message": "Поддержка оперативно ответила на вопрос, приятно удивлена.",
+      "is_deleted": false,
+      "created_at": "2026-12-05T10:20:00.000Z"
+    },
+    {
+      "id": 6,
+      "author_name": "Игорь Соколов",
+      "email": "igor.sokolov@example.com",
+      "message": "Хорошие цены и удобный сайт. Буду заказывать ещё.",
+      "is_deleted": false,
+      "created_at": "2026-12-06T16:05:00.000Z"
+    },
+    {
+      "id": 7,
+      "author_name": "Мария Попова",
+      "email": "maria.popova@example.com",
+      "message": "Товар полностью соответствует описанию. Доставка в срок.",
+      "is_deleted": false,
+      "created_at": "2026-12-07T12:10:00.000Z"
+    },
+    {
+      "id": 8,
+      "author_name": "Алексей Морозов",
+      "email": "alexey.morozov@example.com",
+      "message": "Второй раз заказываю, всё стабильно и качественно.",
+      "is_deleted": false,
+      "created_at": "2026-12-08T18:35:00.000Z"
+    },
+    {
+      "id": 9,
+      "author_name": "Тестовый Удалённый",
+      "email": "deleted@example.com",
+      "message": "Этот отзыв помечен как удалённый и не должен отображаться.",
+      "is_deleted": true,
+      "created_at": "2026-12-09T07:40:00.000Z"
+    },
+    {
+      "id": 10,
+      "author_name": "Наталья Орлова",
+      "email": "natalya.orlova@example.com",
+      "message": "Приятно, что есть программа лояльности. Спасибо за подарок!",
+      "is_deleted": false,
+      "created_at": "2026-12-10T13:25:00.000Z"
+    },
+    {
+      "id": 11,
+      "author_name": "Сергей Лебедев",
+      "email": "sergey.lebedev@example.com",
+      "message": "Упаковка аккуратная, ничего не повредилось в пути.",
+      "is_deleted": false,
+      "created_at": "2026-12-11T15:50:00.000Z"
+    },
+    {
+      "id": 12,
+      "author_name": "Анна Николаева",
+      "email": "anna.nikolaeva@example.com",
+      "message": "Заказывала подарок — именинник остался очень доволен!",
+      "is_deleted": false,
+      "created_at": "2026-12-12T17:05:00.000Z"
+    }
+  ]
+}

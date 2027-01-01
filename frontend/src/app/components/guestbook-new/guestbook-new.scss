@@ -1,0 +1,131 @@
+.guestbook-new {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  .page-header {
+    margin-bottom: 1.5rem;
+
+    h1 {
+      font-size: 2rem;
+      color: #212529;
+      margin: 0 0 0.35rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #6c757d;
+    }
+  }
+
+  .success-message,
+  .server-error {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .success-message {
+    background: #e6f4ea;
+    border: 1px solid #b7dfc2;
+    color: #1e7a3d;
+  }
+
+  .server-error {
+    background: #fdecea;
+    border: 1px solid #f5c2c0;
+    color: #b02a37;
+  }
+
+  .review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+
+      label {
+        font-weight: 500;
+        color: #212529;
+      }
+
+      input,
+      textarea {
+        padding: 0.6rem 0.75rem;
+        font-size: 1rem;
+        font-family: inherit;
+        color: #212529;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+
+        &:focus {
+          outline: none;
+          border-color: #0d6efd;
+          box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        }
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .field-error {
+        font-size: 0.85rem;
+        color: #b02a37;
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      .submit-button {
+        padding: 0.65rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #fff;
+        background: #0d6efd;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover:not(:disabled) {
+          background: #0a58ca;
+        }
+
+        &:disabled {
+          background: #9ec5fe;
+          cursor: not-allowed;
+        }
+      }
+
+      .cancel-link {
+        font-size: 0.95rem;
+        color: #6c757d;
+        text-decoration: none;
+
+        &:hover {
+          color: #495057;
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

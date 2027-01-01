@@ -1,0 +1,58 @@
+<div class="guestbook">
+  <header class="page-header">
+    <h1>Отзывы</h1>
+    <p class="subtitle">Мнения наших покупателей</p>
+  </header>
+
+  @if (loading()) {
+    <p class="state-message">Загрузка отзывов…</p>
+  } @else if (error()) {
+    <div class="state-message error">
+      <p>Не удалось загрузить отзывы.</p>
+      <button type="button" class="retry-button" (click)="load(1)">Повторить</button>
+    </div>
+  } @else if (reviews().length === 0) {
+    <p class="state-message">Отзывов пока нет. Будьте первым!</p>
+  } @else {
+    @defer (on immediate) {
+      <div class="reviews-list">
+        @for (review of reviews(); track review.id) {
+          <article class="review-card">
+            <header class="review-head">
+              <span class="review-author">{{ review.author_name }}</span>
+              <time class="review-date" [attr.datetime]="review.created_at">
+                {{ review.created_at | date: 'dd.MM.yyyy HH:mm' }}
+              </time>
+            </header>
+            <a class="review-email" [href]="'mailto:' + review.email">{{ review.email }}</a>
+            <p class="review-message">{{ review.message }}</p>
+          </article>
+        }
+      </div>
+    } @placeholder {
+      <p class="state-message">Подготовка списка отзывов…</p>
+    }
+  }
+
+  @if (!loading() && !error() && meta().totalPages > 1) {
+    <nav class="pagination" aria-label="Постраничная навигация">
+      <button
+        type="button"
+        class="page-button"
+        [disabled]="!meta().hasPrevPage"
+        (click)="load(page() - 1)"
+      >
+        Назад
+      </button>
+      <span class="page-info">Страница {{ page() }} из {{ meta().totalPages }}</span>
+      <button
+        type="button"
+        class="page-button"
+        [disabled]="!meta().hasNextPage"
+        (click)="load(page() + 1)"
+      >
+        Вперёд
+      </button>
+    </nav>
+  }
+</div>
