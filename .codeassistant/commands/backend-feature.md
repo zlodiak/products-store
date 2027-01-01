@@ -25,7 +25,8 @@ docker compose -f docker-compose.dev.yml exec backend node seeds/<имя_сид�
 
 Шаг 3. Качество кода и тесты (внутри контейнера backend)
 
-Выполни проверки через docker compose -f docker-compose.dev.yml exec backend ... и исправь все замечания, если они появятся:
+Выполни проверки через `docker compose -f docker-compose.dev.yml exec backend ...` (соблюдая лимит из `AGENTS.md`: максимум 3 попытки на исправление одной ошибки, иначе — стоп и эскалация пользователю):
+
 1. Форматирование и линтер (если настроены в backend/package.json).
 2. Напиши юнит- и интеграционные тесты в backend/tests/*.test.js с использованием node:test, node:assert/strict и supertest.
 3. Запусти тесты:

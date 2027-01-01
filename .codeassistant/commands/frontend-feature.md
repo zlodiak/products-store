@@ -21,7 +21,7 @@
 
 Шаг 3. Качество кода и юнит-тесты (внутри контейнера frontend)
 
-Выполни проверки через docker compose -f docker-compose.dev.yml exec frontend ... и исправь все замечания, если они появятся:
+Выполни проверки через `docker compose -f docker-compose.dev.yml exec frontend ...` (максимум 3 попытки на исправление одной ошибки, при превышении — немедленный стоп и отчёт пользователю):
 1. Форматирование Prettier:
 docker compose -f docker-compose.dev.yml exec frontend npx prettier --write "src/**/*.{ts,html,scss}"
 2. Проверка линтером ESLint:
@@ -30,7 +30,7 @@ docker compose -f docker-compose.dev.yml exec frontend npm run lint
 docker compose -f docker-compose.dev.yml exec frontend npm run test:ci
 
 Шаг 4. E2E-проверка в браузере через MCP Playwright
-
+Выполни проверки через `docker compose -f docker-compose.dev.yml exec frontend ...` (максимум 3 попытки на исправление одной ошибки, при превышении — немедленный стоп и отчёт пользователю):
 1. Убедись, что dev-сервер Angular в контейнере пересобрался без ошибок (docker compose -f docker-compose.dev.yml logs --tail=20 frontend).
 2. Используй инструменты MCP Playwright:
 	• Открой http://localhost:4200.
