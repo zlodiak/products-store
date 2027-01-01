@@ -10,7 +10,10 @@
 
 Ключевые паттерны кода:
 - Backend — CommonJS (`type: commonjs`), один файл [`backend/app.js`](backend/app.js:1), роуты объявлены прямо на `app`.
-- Ответы API в конверте: `{ status: 'ok', data: ... }`; ошибки — `{ status: 'error', message }` (404/500).
+- Единый конверт ответов API (обязателен для всех новых эндпоинтов; существующие `/api/mission` и `/api/managers` сохраняют формат `{ status: 'ok', data: ... }` для обратной совместимости):
+  - Успех без пагинации: `{ status: 'ok', meta: {}, data: ... }` (`meta` всегда присутствует и равен пустому объекту `{}`).
+  - Успех с пагинацией: `{ status: 'ok', meta: { total, page, limit, totalPages, hasNextPage, hasPrevPage }, data: ... }` (пример: `{ total: 42, page: 2, limit: 5, totalPages: 9, hasNextPage: true, hasPrevPage: true }`).
+  - Ошибка (400/404/500): `{ status: 'error', message: '...' }`.
 - `authMiddleware` — заглушка: всегда `req.user = { id: 1, name: 'guest' }`.
 - Загрузка env вручную: `.env` / `.env.production` по `NODE_ENV` (см. [`backend/app.js`](backend/app.js:10)).
 - Frontend — standalone Angular: роуты [`frontend/src/app/app.routes.ts`](frontend/src/app/app.routes.ts:6), доступ к API через сервисы (`inject(HttpClient)`), базовый URL `/api/...` (относительный, проксируется nginx/ng).
